@@ -493,52 +493,6 @@ img {
 }
 
 /* =========================================
-   STATS
-========================================= */
-
-.stats-section {
-    background: var(--forest);
-    color: var(--ivory);
-    padding: 48px 8%;
-}
-
-.stats-inner {
-    max-width: 1100px;
-    margin: auto;
-
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-}
-
-.stat-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-
-    padding: 5px 20px;
-    text-align: center;
-}
-
-.stat-item+.stat-item {
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.stat-value {
-    font-family: var(--heading-font);
-    font-size: 48px;
-    font-weight: 500;
-    line-height: 1;
-}
-
-.stat-label {
-    font-size: 10px;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-    opacity: 0.75;
-}
-
-/* =========================================
    ABOUT
 ========================================= */
 
@@ -1189,36 +1143,6 @@ img {
 }
 
 /* =========================================
-   FLOATING WHATSAPP
-========================================= */
-
-.floating-whatsapp {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 900;
-
-    width: 55px;
-    height: 55px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 50%;
-    background: #285b43;
-    color: white;
-
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
-    transition: all 0.3s ease;
-}
-
-.floating-whatsapp:hover {
-    transform: translateY(-5px);
-    background: var(--forest);
-}
-
-/* =========================================
    TABLET RESPONSIVENESS
 ========================================= */
 
@@ -1386,31 +1310,6 @@ img {
         font-size: 8px;
     }
 
-    /* Stats */
-
-    .stats-section {
-        padding: 35px 15px;
-    }
-
-    .stats-inner {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .stat-item {
-        padding: 15px 0;
-    }
-
-    .stat-item+.stat-item {
-        border-left: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
-        padding-top: 25px;
-    }
-
-    .stat-value {
-        font-size: 42px;
-    }
-
     /* About */
 
     .about-grid {
@@ -1554,12 +1453,6 @@ img {
         line-height: 1.8;
     }
 
-    .floating-whatsapp {
-        width: 50px;
-        height: 50px;
-        right: 16px;
-        bottom: 16px;
-    }
 }
 
 /* =========================================
@@ -1612,45 +1505,6 @@ img {
 /* =========================================
    ITERATION 2 - EDITORIAL DESIGN
 ========================================= */
-
-/* ANNOUNCEMENT BAR */
-
-.announcement-bar {
-    min-height: 34px;
-    padding: 7px 7%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-
-    background: var(--forest);
-    color: var(--ivory);
-
-    font-size: 9px;
-    letter-spacing: 1.2px;
-}
-
-.announcement-bar>span {
-    opacity: 0.85;
-}
-
-.announcement-bar a {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    color: var(--sage);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-
-    transition: gap 0.3s ease;
-}
-
-.announcement-bar a:hover {
-    gap: 12px;
-}
 
 /* HOLISTIC APPROACH SECTION */
 
@@ -1935,11 +1789,6 @@ img {
 
 /* REFINED SECTION TRANSITIONS */
 
-.stats-section {
-    position: relative;
-    z-index: 1;
-}
-
 .qualifications {
     position: relative;
 }
@@ -1981,22 +1830,6 @@ img {
 /* MOBILE */
 
 @media (max-width: 760px) {
-    .announcement-bar {
-        min-height: 32px;
-        justify-content: center;
-        padding: 7px 12px;
-    }
-
-    .announcement-bar>span {
-        font-size: 7px;
-        letter-spacing: 0.7px;
-        text-align: center;
-    }
-
-    .announcement-bar a {
-        display: none;
-    }
-
     .approach {
         padding-top: 75px;
         padding-bottom: 75px;
