@@ -7,7 +7,6 @@ import {
 } from "framer-motion";
 
 import {
-  ArrowDown,
   ArrowUpRight,
   Menu,
   X,
@@ -50,55 +49,9 @@ const fadeUp = {
   },
 };
 
-const stagger = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.15 },
-  },
-};
-
 // --------------------------------------------------
 // DATA
 // --------------------------------------------------
-
-const qualifications = [
-  {
-    number: "01",
-    title: "BAMS",
-    subtitle: "Bachelor's Degree",
-    description: "Bachelor of Ayurvedic Medicine and Surgery",
-  },
-  {
-    number: "02",
-    title: "MD in Yoga",
-    subtitle: "Postgraduate Degree",
-    description: "S-Vyasa University, Bengaluru · 2020",
-  },
-  {
-    number: "03",
-    title: "Skin Aesthetics",
-    subtitle: "Postgraduate Diploma",
-    description: "Specialized training in skin aesthetics",
-  },
-  {
-    number: "04",
-    title: "Obesity Management",
-    subtitle: "Postgraduate Diploma",
-    description: "Specialized training in obesity management",
-  },
-  {
-    number: "05",
-    title: "Trichology",
-    subtitle: "Postgraduate Diploma",
-    description: "Specialized training in hair and scalp care",
-  },
-  {
-    number: "06",
-    title: "Cupping & Ksharasutra",
-    subtitle: "Postgraduate Diplomas",
-    description: "Advanced therapeutic certifications",
-  },
-];
 
 const experiences = [
   {
@@ -209,33 +162,6 @@ const services = [
   },
 ];
 
-const certifications = [
-  {
-    year: "2020",
-    title: "Advanced Academic Qualification",
-    items: ["MD in Yoga – S-Vyasa University, Bengaluru"],
-  },
-  {
-    year: "2024",
-    title: "Specialized Training & Certifications",
-    items: [
-      "PG Diploma in Skin Aesthetics – Tulip International, Mumbai",
-      "PG Diploma in Obesity Management – Tulip International, Mumbai",
-      "PG Diploma in Trichology – Tulip International, Mumbai",
-      "COSCON: 2nd International Congress Conference – ISAM, Delhi",
-      "Master Certificate in Permanent Makeup – V-Wonder, Bengaluru",
-    ],
-  },
-  {
-    year: "2025",
-    title: "Advanced Therapeutic Certifications",
-    items: [
-      "PG Diploma in Cupping Therapy – Difa Ayurveda, Uttar Pradesh",
-      "PG Diploma in Ksharasutra – Difa Ayurveda, Uttar Pradesh",
-    ],
-  },
-];
-
 // --------------------------------------------------
 // REUSABLE COMPONENTS
 // --------------------------------------------------
@@ -270,22 +196,6 @@ function SectionHeading({
       <h2>{title}</h2>
       {description && <p>{description}</p>}
     </motion.div>
-  );
-}
-
-
-function AnnouncementBar() {
-  return (
-    <div className="announcement-bar">
-      <span>
-        A MORE BALANCED APPROACH TO EVERYDAY WELLBEING
-      </span>
-
-      <a href="#contact">
-        Explore online consultations
-        <ArrowUpRight size={13} />
-      </a>
-    </div>
   );
 }
 
@@ -526,31 +436,6 @@ function HomeFeatureStrip() {
   );
 }
 
-
-// --------------------------------------------------
-// STATS
-// --------------------------------------------------
-
-function Stats() {
-  const stats = [
-    { value: "6+", label: "Years of experience" },
-    { value: "5,000+", label: "Consultations completed" },
-    { value: "4", label: "Areas of consultation" },
-  ];
-
-  return (
-    <section className="stats-section">
-      <div className="stats-inner">
-        {stats.map((stat) => (
-          <div className="stat-item" key={stat.label}>
-            <span className="stat-value">{stat.value}</span>
-            <span className="stat-label">{stat.label}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 // --------------------------------------------------
 // ABOUT
@@ -1007,24 +892,6 @@ function Footer() {
         <span>Made with care for holistic wellbeing.</span>
       </div>
     </footer>
-  );
-}
-
-// --------------------------------------------------
-// FLOATING WHATSAPP BUTTON
-// --------------------------------------------------
-
-function FloatingWhatsApp() {
-  return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noreferrer"
-      className="floating-whatsapp"
-      aria-label="Contact on WhatsApp"
-    >
-      <MessageCircle size={23} />
-    </a>
   );
 }
 
