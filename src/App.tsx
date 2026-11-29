@@ -15,7 +15,6 @@ import {
   X,
   Camera,
   CalendarDays,
-  Scale,
   MessageCircle,
   Leaf,
   Heart,
@@ -496,40 +495,67 @@ function Hero() {
 }
 
 
-function HomeFeatureStrip() {
-  const features = [
-    {
-      icon: Leaf,
-      label: "Personalised Care",
-    },
-    {
-      icon: Scale,
-      label: "Root Cause Approach",
-    },
-    {
-      icon: Flower2,
-      label: "Natural & Safe Therapies",
-    },
-    {
-      icon: Sparkles,
-      label: "Skin & Hair Wellness",
-    },
-  ];
+function getReviewExcerpt(comment: string) {
+  const plainText = comment.replace(/\s+/g, " ").trim();
+  const limit = 150;
+  const breakAt = plainText.lastIndexOf(" ", limit);
+
+  return plainText.length > limit
+    ? `${plainText.slice(0, breakAt > 0 ? breakAt : limit)}…`
+    : plainText;
+}
+
+function PatientReviewStrip() {
+  const [page, setPage] = useState(0);
+  const reviewsPerPage = 4;
+  const pageCount = Math.ceil(testimonials.length / reviewsPerPage);
+  const visibleTestimonials = testimonials.slice(
+    page * reviewsPerPage,
+    (page + 1) * reviewsPerPage,
+  );
 
   return (
-    <section className="home-feature-strip">
-      <div className="home-feature-inner">
-        {features.map((feature) => {
-          const Icon = feature.icon;
+    <section className="patient-review-strip" id="testimonials" aria-label="Patient reviews">
+      <div className="patient-review-inner">
+        <button
+          className="patient-review-arrow"
+          type="button"
+          onClick={() => setPage((current) => Math.max(0, current - 1))}
+          disabled={page === 0}
+          aria-label="Show previous patient reviews"
+        >
+          <ArrowLeft size={18} />
+        </button>
 
-          return (
-            <div className="home-feature-item" key={feature.label}>
-              <Icon size={36} strokeWidth={1.2} />
-              <span>{feature.label}</span>
-            </div>
-          );
-        })}
+        <div className={`patient-review-grid ${visibleTestimonials.length === 1 ? "is-single-review" : ""}`}>
+          {visibleTestimonials.map((testimonial, index) => (
+            <article className="patient-review" key={testimonial.name}>
+              <blockquote>{getReviewExcerpt(testimonial.comment)}</blockquote>
+              <div className="patient-review-attribution">
+                <div className="patient-review-credit">
+                  <span className="patient-review-name">{testimonial.name}</span>
+                  <span className="patient-review-stars" role="img" aria-label="Rated 5 out of 5 stars">
+                    {"★".repeat(5)}
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <button
+          className="patient-review-arrow"
+          type="button"
+          onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}
+          disabled={page === pageCount - 1}
+          aria-label="Show next patient reviews"
+        >
+          <ArrowRight size={18} />
+        </button>
       </div>
+      <span className="sr-only" aria-live="polite">
+        Review page {page + 1} of {pageCount}
+      </span>
     </section>
   );
 }
@@ -730,89 +756,6 @@ function Services() {
     </section>
   );
 }
-
-function TestimonialCard({
-  name,
-  comment,
-}: (typeof testimonials)[number]) {
-  const [expanded, setExpanded] = useState(false);
-  const previewEnd = comment.lastIndexOf(" ", 225);
-  const preview = comment.slice(0, previewEnd > 0 ? previewEnd : 225);
-  const hasMore = comment.length > 225;
-
-  return (
-    <article className="testimonial-card">
-      <p className="testimonial-name">{name}</p>
-      <div className="testimonial-stars" role="img" aria-label="Rated 5 out of 5 stars">
-        {"★".repeat(5)}
-      </div>
-      <blockquote>
-        <p>{expanded || !hasMore ? comment : `${preview}…`}</p>
-      </blockquote>
-      {hasMore && (
-        <button
-          className="testimonial-expand"
-          type="button"
-          onClick={() => setExpanded((current) => !current)}
-          aria-expanded={expanded}
-        >
-          {expanded ? "Show less" : "Read full review"}
-        </button>
-      )}
-    </article>
-  );
-}
-
-function Testimonials() {
-  const [page, setPage] = useState(0);
-  const reviewsPerPage = 3;
-  const pageCount = Math.ceil(testimonials.length / reviewsPerPage);
-  const visibleTestimonials = testimonials.slice(
-    page * reviewsPerPage,
-    (page + 1) * reviewsPerPage,
-  );
-
-  return (
-    <section className="testimonials-section section-padding" id="testimonials">
-      <div className="testimonials-container">
-        <div className="testimonials-heading">
-          <SectionLabel>PATIENT EXPERIENCES</SectionLabel>
-          <h2>Care, in their own words.</h2>
-          {/* <p>Stories of healing, wellness and transformation.</p> */}
-        </div>
-
-        <div className={`testimonials-grid ${visibleTestimonials.length === 1 ? "is-single-review" : ""}`}>
-          {visibleTestimonials.map((testimonial) => (
-            <TestimonialCard key={testimonial.name} {...testimonial} />
-          ))}
-        </div>
-
-        <nav className="testimonials-controls" aria-label="Patient review pages">
-          <button
-            className="testimonials-arrow"
-            type="button"
-            onClick={() => setPage((current) => Math.max(0, current - 1))}
-            disabled={page === 0}
-            aria-label="Show previous reviews"
-          >
-            <ArrowLeft size={18} />
-          </button>
-          <span aria-live="polite">{page + 1} / {pageCount}</span>
-          <button
-            className="testimonials-arrow"
-            type="button"
-            onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}
-            disabled={page === pageCount - 1}
-            aria-label="Show next reviews"
-          >
-            <ArrowRight size={18} />
-          </button>
-        </nav>
-      </div>
-    </section>
-  );
-}
-
 
 // --------------------------------------------------
 // EXPERIENCE
@@ -1160,9 +1103,8 @@ function App() {
 
       <main>
         <Hero />
-        <HomeFeatureStrip />
+        <PatientReviewStrip />
         <Services />
-        <Testimonials />
         <About />
         <EducationAndCredentials />
         <Experience />
