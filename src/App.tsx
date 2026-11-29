@@ -36,6 +36,7 @@ const WHATSAPP_URL = "https://wa.me/918861323194?text=Hello%20Dr.%20Bhavya,%20I%
 const INSTAGRAM_URL = "https://www.instagram.com/bhavya__mg";
 
 const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.webp`;
+const logoImage = `${import.meta.env.BASE_URL}images/logo_transparent.png`;
 const serviceImages = {
   panchakarma: `${import.meta.env.BASE_URL}images/service-panchakarma-v2.webp`,
   yogaTherapy: `${import.meta.env.BASE_URL}images/service-yoga-therapy-v2.webp`,
@@ -63,11 +64,11 @@ const fadeUp = {
 const experiences = [
   {
     period: "Currently Practising",
-    role: "Online Ayurveda Consultant",
+    role: "Ayurveda & Yoga Consultant",
     organization: "Independent Practice",
-    location: "Online Consultations",
+    location: "Bengaluru, India",
     description:
-      "Providing online Ayurvedic consultations and personalized lifestyle and wellness guidance.",
+      "Providing Ayurvedic and Yoga consultations and personalized lifestyle and wellness guidance. Consultations are currently available online.",
   },
   {
     period: "2024 – 2026",
@@ -95,11 +96,11 @@ const experiences = [
   },
   {
     period: "Professional Experience",
-    role: "Ayurveda Consultant",
+    role: "Ayurveda & Yoga Consultant",
     organization: "Shatayu Ayurveda Center",
     location: "Kempapura, Bengaluru",
     description:
-      "Provided Ayurvedic consultations and patient care.",
+      "Provided Ayurvedic and Yoga consultations and patient care.",
   },
   {
     period: "COVID-19 Period",
@@ -116,9 +117,10 @@ const services = [
   {
     number: "01",
     title: "Ayurveda",
+    href: "#contact",
     tagline: "Traditional wisdom. Personalized care.",
     description:
-      "Personalized Ayurvedic consultations rooted in traditional principles and individual health requirements.",
+      "Personalized Ayurveda consultations rooted in traditional principles and individual health requirements. Online appointments are currently available across India.",
     image: serviceImages.panchakarma,
     imageAlt: "Patient receiving a traditional Shirodhara treatment with warm oil",
     icon: "sprout",
@@ -132,9 +134,10 @@ const services = [
   {
     number: "02",
     title: "Yoga Therapy",
+    href: "#contact",
     tagline: "Find your natural balance.",
     description:
-      "Yoga therapy integrates therapeutic yoga practices, breathing techniques and relaxation methods to support physical and mental well-being.",
+      "Yoga Therapy and yoga-based lifestyle guidance through therapeutic yoga practices, breathing techniques, and relaxation methods.",
     image: serviceImages.yogaTherapy,
     imageAlt: "Young doctor guiding a small group through a gentle yoga stretch",
     icon: "flower-2",
@@ -146,9 +149,10 @@ const services = [
   {
     number: "03",
     title: "Skin & Hair Care",
+    href: "#contact",
     tagline: "Care that starts with understanding.",
     description:
-      "Personalized consultations addressing skin and hair concerns through holistic wellness and aesthetic care approaches.",
+      "Ayurvedic skin and hair care consultations with personalized guidance for skin, scalp, and hair concerns.",
     image: serviceImages.skinHair,
     imageAlt: "Skin-care practitioner applying a clay facial mask with a brush",
     icon: "leaf",
@@ -162,6 +166,7 @@ const services = [
   {
     number: "04",
     title: "Lifestyle Management",
+    href: "#contact",
     tagline: "Small changes. Lasting balance.",
     description:
       "Practical lifestyle guidance designed to encourage healthier everyday habits and long-term wellbeing.",
@@ -325,7 +330,11 @@ function Navbar() {
         className="brand brand-home"
         onClick={() => setMenuOpen(false)}
       >
-        <Flower2 className="brand-lotus" strokeWidth={1.1} />
+        <img
+          src={logoImage}
+          className="brand-logo"
+          alt="Dr. Bhavya Jinraj logo"
+        />
 
         <span className="brand-divider" />
 
@@ -405,10 +414,10 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15 }}
         >
-          Holistic Wellness
+          Ayurveda
           <br />
           <span>
-            <em>&</em> Aesthetic Care
+            <em>&</em> Yoga Therapy
           </span>
         </motion.h1>
 
@@ -418,8 +427,9 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          Integrating Ayurveda, Yoga and Modern Aesthetics
-          for natural, long-term wellness.
+          Ayurveda and Yoga Therapy consultations, with personalized
+          skin and hair care guidance. Based in Bengaluru (Bangalore), available
+          to clients across India and internationally.
         </motion.p>
 
         <motion.a
@@ -700,7 +710,7 @@ function Services() {
             CONSULTATION SERVICES
           </span>
 
-          <h2>Thoughtful care for mind and body</h2>
+          <h2>Personalized holistic wellness consultations</h2>
         </div>
 
         <div className="services-grid">
@@ -759,7 +769,7 @@ function Services() {
                   </div>
 
                   <a
-                    href="#contact"
+                    href={service.href}
                     className="service-link"
                   >
                     Explore consultation
@@ -1004,8 +1014,9 @@ function Contact() {
         </h2>
 
         <p>
-          Connect for personalized online Ayurveda, yoga,
-          lifestyle and aesthetic care consultations.
+          Ayurveda, Yoga Therapy, and skin and hair care consultations
+          with Dr. Bhavya Jinraj, based in Bengaluru and available to clients
+          across India and internationally.
         </p>
 
         <div className="contact-actions">
@@ -1059,8 +1070,8 @@ function Footer() {
           </a>
 
           <p>
-            Personalized wellness guidance rooted in
-            traditional wisdom and holistic care.
+            Ayurveda and Yoga Therapy consultations, with
+            personalized skin and hair care guidance.
           </p>
         </div>
 

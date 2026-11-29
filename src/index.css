@@ -119,6 +119,12 @@ img {
   color: var(--forest);
 }
 
+.brand-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
 .brand-divider {
   width: 1px;
   height: 42px;
@@ -434,15 +440,20 @@ img {
   aspect-ratio: 1;
   place-items: center;
   border-radius: 48% 52% 58% 42% / 45% 46% 54% 55%;
+  overflow: hidden;
   background: var(--sage);
   color: var(--forest);
   pointer-events: none;
 }
 
-.hero-home-decoration svg {
-  width: 110px;
-  height: 110px;
-  transform: rotate(-25deg);
+.hero-home-decoration img {
+  width: 350px;
+  height: 350px;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.72;
+  mix-blend-mode: multiply;
+  transform: rotate(-8deg);
 }
 
 /* About */
@@ -477,6 +488,17 @@ img {
   width: clamp(195px, 25vw, 320px);
   border: 1px solid rgba(88, 105, 75, 0.12);
   transform: rotate(-11deg);
+}
+
+.about-logo-decoration {
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  right: 2%;
+  width: clamp(120px, 19vw, 240px);
+  height: clamp(180px, 27vw, 330px);
+  opacity: 0.07;
+  pointer-events: none;
 }
 
 .about-grid {
@@ -1054,8 +1076,16 @@ img {
   position: absolute;
   top: 50%;
   right: -42px;
+  width: clamp(220px, 30vw, 340px);
+  height: clamp(286px, 39vw, 442px);
   color: rgba(125, 136, 108, 0.15);
   transform: translateY(-50%);
+}
+
+.contact-decoration img {
+  width: 100%;
+  height: 100%;
+  opacity: 0.12;
 }
 
 .contact-content {
@@ -1222,9 +1252,15 @@ img {
     font-size: 25px;
   }
 
-  .brand-lotus {
+  .brand-lotus,
+  .brand-logo {
     width: 38px;
     height: 38px;
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
   }
 
   .nav-home {
@@ -1281,9 +1317,15 @@ img {
     gap: 9px;
   }
 
-  .brand-lotus {
+  .brand-lotus,
+  .brand-logo {
     width: 33px;
     height: 33px;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
   }
 
   .brand-divider {
@@ -1377,9 +1419,9 @@ img {
     width: 155px;
   }
 
-  .hero-home-decoration svg {
-    width: 82px;
-    height: 82px;
+  .hero-home-decoration img {
+    width: 300px;
+    height: 300px;
   }
 
   .about-grid {
@@ -1517,9 +1559,9 @@ img {
     width: 120px;
   }
 
-  .hero-home-decoration svg {
-    width: 64px;
-    height: 64px;
+  .hero-home-decoration img {
+    width: 260px;
+    height: 260px;
   }
 
   .section-heading {
@@ -1652,11 +1694,15 @@ img {
 
   .contact-actions {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
   }
 
   .button {
     width: 100%;
+  }
+
+  .contact-actions .button {
+    width: 75%;
   }
 
   .footer {
@@ -1771,7 +1817,7 @@ img {
   margin: 0;
   color: var(--text);
   font-family: var(--body-font);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   white-space: pre-line;
 }
