@@ -488,7 +488,7 @@ function Hero() {
 
 function getReviewExcerpt(comment: string) {
   const plainText = comment.replace(/\s+/g, " ").trim();
-  const limit = 150;
+  const limit = 200;
   const breakAt = plainText.lastIndexOf(" ", limit);
 
   return plainText.length > limit
