@@ -15,8 +15,9 @@ import {
   Scale,
   MessageCircle,
   Leaf,
+  Heart,
   Flower2,
-  HeartPulse,
+  Sprout,
   Sparkles,
   GraduationCap,
   Sun,
@@ -31,7 +32,7 @@ import "./index.css";
 // Replace these with the actual contact details later.
 // --------------------------------------------------
 
-const WHATSAPP_URL = "https://wa.me/91XXXXXXXXXX";
+const WHATSAPP_URL = "https://wa.me/918864323194?text=Hello%20Dr.%20Bhavya,%20I%20would%20like%20to%20schedule%20a%20consultation.";
 const INSTAGRAM_URL = "https://instagram.com/yourusername";
 
 const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.png`;
@@ -104,14 +105,16 @@ const experiences = [
   },
 ];
 
+
 const services = [
   {
     number: "01",
-    icon: Leaf,
     title: "Ayurveda",
-    subtitle: "Traditional wisdom. Personalized care.",
+    tagline: "Traditional wisdom. Personalized care.",
     description:
       "Personalized Ayurvedic consultations rooted in traditional principles and individual health requirements.",
+    image:"https://plus.unsplash.com/premium_photo-1682098137061-37ad1237ce57?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    icon: "sprout",
     points: [
       "Prakriti and Dosha assessment",
       "Digestive health (Agni)",
@@ -121,11 +124,12 @@ const services = [
   },
   {
     number: "02",
-    icon: Flower2,
     title: "Yoga Therapy",
-    subtitle: "Find your natural balance.",
+    tagline: "Find your natural balance.",
     description:
       "Yoga therapy integrates therapeutic yoga practices, breathing techniques and relaxation methods to support physical and mental well-being.",
+    image: "https://plus.unsplash.com/premium_photo-1770660341577-37a298eeed1f?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    icon: "flower-2",
     points: [
       "Therapeutic Focus - Neurological, cardiovascular, respiratory, gastrointestinal, musculoskeletal and metabolic health",
       "Holistic Yogic Approach - Annamaya, Pranamaya, Manomaya, Vijnanamaya and Anandamaya Koshas",
@@ -133,34 +137,50 @@ const services = [
   },
   {
     number: "03",
-    icon: Sparkles,
     title: "Skin & Hair Care",
-    subtitle: "Care that starts with understanding.",
+    tagline: "Care that starts with understanding.",
     description:
       "Personalized consultations addressing skin and hair concerns through holistic wellness and aesthetic care approaches.",
+    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    icon: "leaf",
     points: [
       "Individual skin and hair analysis",
       "Common skin concerns",
-      "Hair fall and scalp health", 
-      "Personalised care routines"
+      "Hair fall and scalp health",
+      "Personalised care routines",
     ],
   },
   {
     number: "04",
-    icon: HeartPulse,
     title: "Lifestyle Management",
-    subtitle: "Small changes. Lasting balance.",
+    tagline: "Small changes. Lasting balance.",
     description:
       "Practical lifestyle guidance designed to encourage healthier everyday habits and long-term wellbeing.",
+    image: "https://images.unsplash.com/photo-1786413376624-6d6caf24c599?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    icon: "heart",
     points: [
       "Daily routines and healthy habits",
       "Nutrition and mindful eating",
       "Sleep patterns and stress management",
       "Physical activity and movement",
-      "Work-life balance"
+      "Work-life balance",
     ],
   },
-];
+] as const;
+
+const serviceIcons = {
+  sprout: Sprout,
+  "flower-2": Flower2,
+  leaf: Leaf,
+  heart: Heart,
+};
+
+type ServiceIconName = keyof typeof serviceIcons;
+
+function ServiceIcon({ name }: { name: ServiceIconName }) {
+  const Icon = serviceIcons[name];
+  return <Icon size={27} strokeWidth={1.3} />;
+}
 
 // --------------------------------------------------
 // REUSABLE COMPONENTS
@@ -169,7 +189,6 @@ const services = [
 function SectionLabel({ children }: { children: string }) {
   return (
     <div className="section-label">
-      {/* <span /> */}
       {children}
     </div>
   );
@@ -334,7 +353,7 @@ function Hero() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noreferrer"
-          className="hero-home-cta"
+          className="hero-home-cta btn-primary"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45 }}
@@ -518,66 +537,131 @@ function About() {
 // SERVICES
 // --------------------------------------------------
 
+
 function Services() {
   return (
-    <section className="services section-padding" id="services">
-      <div className="container">
-        <SectionHeading
-          eyebrow="CONSULTATION SERVICES"
-          title="Care that considers the whole you."
-          description="Personalized consultations across four areas of wellness and aesthetic care."
-        />
+    <section id="services" className="services-section">
+      <div className="services-container">
 
+        {/* Organic image shape definitions */}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="0"
+          height="0"
+          aria-hidden="true"
+          style={{ position: "absolute" }}
+        >
+          <defs>
+            <clipPath id="organic-shape-1" clipPathUnits="objectBoundingBox">
+              <path d="M0.02,0.20 C0.03,0.08 0.15,0.01 0.30,0.02 C0.48,0.03 0.62,0.00 0.78,0.04 C0.94,0.08 1.00,0.20 0.99,0.38 C0.98,0.58 1.00,0.77 0.91,0.89 C0.82,1.00 0.65,0.98 0.48,0.98 C0.29,0.98 0.12,1.00 0.05,0.87 C-0.01,0.75 0.01,0.57 0.02,0.40 C0.02,0.32 0.01,0.26 0.02,0.20 Z" />
+            </clipPath>
+
+            <clipPath id="organic-shape-2" clipPathUnits="objectBoundingBox">
+              <path d="M0.10,0.08 C0.22,-0.01 0.39,0.02 0.55,0.03 C0.74,0.04 0.91,0.03 0.97,0.18 C1.02,0.32 0.97,0.52 0.98,0.70 C0.99,0.87 0.88,0.98 0.72,0.99 C0.54,1.00 0.36,0.97 0.20,0.98 C0.07,0.99 0.01,0.86 0.02,0.69 C0.02,0.50 0.00,0.32 0.04,0.20 C0.05,0.15 0.07,0.11 0.10,0.08 Z" />
+            </clipPath>
+
+            <clipPath id="organic-shape-3" clipPathUnits="objectBoundingBox">
+              <path d="M0.03,0.25 C0.06,0.09 0.19,0.03 0.36,0.03 C0.54,0.02 0.69,0.05 0.83,0.03 C0.96,0.02 1.00,0.16 0.99,0.34 C0.98,0.51 0.99,0.70 0.95,0.84 C0.90,1.00 0.73,0.98 0.56,0.97 C0.38,0.96 0.20,1.00 0.09,0.91 C-0.01,0.82 0.00,0.63 0.01,0.46 C0.01,0.37 0.01,0.31 0.03,0.25 Z" />
+            </clipPath>
+
+            <clipPath id="organic-shape-4" clipPathUnits="objectBoundingBox">
+              <path d="M0.04,0.16 C0.12,0.02 0.28,0.03 0.45,0.02 C0.62,0.01 0.79,0.00 0.91,0.10 C1.02,0.19 0.99,0.37 0.99,0.55 C0.99,0.73 1.02,0.87 0.90,0.94 C0.78,1.02 0.61,0.98 0.44,0.98 C0.27,0.98 0.12,1.00 0.05,0.87 C-0.02,0.74 0.02,0.57 0.02,0.40 C0.02,0.30 0.00,0.23 0.04,0.16 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        {/* Section heading */}
+        <div className="services-heading">
+          <span className="section-label">
+            CONSULTATION SERVICES
+          </span>
+
+          <h2>Care that considers the whole you.</h2>
+        </div>
+
+        {/* Service cards */}
         <div className="services-grid">
           {services.map((service, index) => {
-            const Icon = service.icon;
+            const shapeClass = `organic-shape-${index + 1}`;
 
             return (
-              <motion.article
+              <article
                 className="service-card"
                 key={service.number}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.12 }}
-                whileHover={{ y: -8 }}
               >
-                <div className="service-card-top">
-                  <span>{service.number}</span>
-                  <Icon size={27} strokeWidth={1.3} />
+
+                {/* Organic image composition */}
+                <div className="service-image-wrap">
+
+                  {/* Decorative background shape */}
+                  <div
+                    className={`service-image-backdrop ${shapeClass}`}
+                  />
+
+                  {/* Photograph clipped to organic shape */}
+                  <div
+                    className={`service-image-frame ${shapeClass}`}
+                  >
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      loading="lazy"
+                    />
+                  </div>
+
+                  {/* Floating circular icon */}
+                  <div className="service-floating-icon">
+                    <ServiceIcon name={service.icon} />
+                  </div>
+
                 </div>
 
-                <h3>{service.title}</h3>
+                {/* Service information */}
+                <div className="service-content">
 
-                <span className="service-subtitle">
-                  {service.subtitle}
-                </span>
+                  <span className="service-number">
+                    {service.number}
+                  </span>
 
-                <p>{service.description}</p>
+                  <h3>{service.title}</h3>
 
-                <div className="service-divider" />
+                  <h4>{service.tagline}</h4>
 
-                <span className="service-focus">
-                  AREAS OF FOCUS
-                </span>
+                  <p className="service-description">
+                    {service.description}
+                  </p>
 
-                <ul>
-                  {service.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+                  {/* Areas of focus */}
+                  <div className="service-focus">
+                    <h5>AREAS OF FOCUS</h5>
 
-                <a href="#contact" className="service-link">
-                  Explore consultation <ArrowUpRight size={17} />
-                </a>
-              </motion.article>
+                    <ul>
+                      {service.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Consultation link */}
+                  <a
+                    href="#contact"
+                    className="service-link"
+                  >
+                    Explore consultation
+                    <span aria-hidden="true">↗</span>
+                  </a>
+
+                </div>
+              </article>
             );
           })}
         </div>
+
       </div>
     </section>
   );
 }
+
 
 // --------------------------------------------------
 // EXPERIENCE
@@ -921,10 +1005,10 @@ function App() {
       <main>
         <Hero />
         <HomeFeatureStrip />
+        <Services />
         <About />
         <EducationAndCredentials />
         <Experience />
-        <Services />
         <Contact />
       </main>
 
