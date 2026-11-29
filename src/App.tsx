@@ -8,6 +8,8 @@ import {
 } from "framer-motion";
 
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Menu,
   X,
@@ -176,6 +178,73 @@ const services = [
       "Physical activity and movement",
       "Work-life balance",
     ],
+  },
+] as const;
+
+const testimonials = [
+  {
+    name: "Bhagya Lakshmi",
+    comment: "I was struggling with multiple health issues, including acidity, GERD, gastric problems, and migraines. Dr. Bhavya recommended a 2-week Panchakarma Ayurveda treatment, which I diligently followed along with the prescribed diet. To my delight, I’ve overcome all these ailments in just one treatment! I now sleep peacefully without acid reflux and have adopted a mindful approach to eating. Dr. Bhavya’s meticulous care and guidance made all the difference. Highly grateful for the transformation!\n\nI lost 4 kgs of of my weight it's added benefit",
+  },
+  {
+    name: "Priyanka I",
+    comment: "I recently had both a HydraFacial and a chemical peel, and I’m really happy with the results.\n\nThe HydraFacial was gentle and relaxing – my skin was thoroughly cleansed, exfoliated, and deeply hydrated. I loved how smooth and glowing my face looked immediately afterward, with no redness or downtime. It felt like a mini spa session!\n\nI tried a mild chemical peel to target some dullness and acne marks. My skin looked much brighter and more even.\n\nBoth treatments were done by a Doctor Bhavya who explained each step, which made me feel very comfortable.\n\nI’d definitely recommend this combo for anyone looking to refresh their skin and get a healthy glow.",
+  },
+  {
+    name: "Shiva Suri",
+    comment: "I had visible enlarged pores and decided to take a few sessions of cosmetology treatment at Ayur Aesthetics Clinic. The results have been truly impressive — my skin feels smoother, tighter, and much more refined. The improvement is clearly visible, and I couldn’t be happier with how my skin looks now. The doctor at Ayur Aesthetics Clinic is extremely knowledgeable, skilled, and caring, making the entire experience comfortable and effective. I’m really thankful to Ayur Aesthetics Clinic for giving me such wonderful results!",
+  },
+  {
+    name: "Vinay",
+    comment: "My Wife had recently visited this Clinic for Sever Hair Loss treatment. She had undergone Hair Mesotherapy as per Dr. Bhavya's suggestion. She could see a drastic changes in Hair Fall reduction and Hair Follicles are Strengthened. She is very happy with the Result. Doctor is very approachable and We recommend the Doctor and the Treatment for Hair Fall related issues.",
+  },
+  {
+    name: "Noufal PP",
+    comment: "Myself Dr noufal I was referred by my friend about the clinic and doctor so I recently visited ayur aesthetics clinic met Dr Bhavya mam so I wanted to detox my body so I took up a panchakarma session for 15 days along with the pathya the doctor explained in detail .. after the treatment I feel soo fresh light and rejuvenated.. I have become more active physically & mentally...thankyou Dr bhavya..",
+  },
+  {
+    name: "Manasa Vinay",
+    comment: "I recently visited Ayur Aesthetics Clinic at Malleswaram. I had difficulty in Sleeping and had migraine issues, I was also suffering from Dandruff, Itchiness and Hair loss. Dr Bhavya listened to all my issues patiently and suggested Shirodhara and Hair Follicle Strengthening Treatment. I have undergone 7 Sessions of Shirodhara, I have experienced deep relaxation and could see major positive changes. I am looking forward for the upcoming Hair Follicle Strengthening Treatment.\n\nI highly recommend Dr. Bhavya for any Wellness Treatments.",
+  },
+  {
+    name: "Radha Arun",
+    comment: "She is very wonderful doctor.my mother is having the long insomnia and hand shoulder pain.we showed many doctors but my mother problem was not cured..I searched in google.i got the massage centre address in malleswaram..dr bhavya is very down to earth doctor..I showed my mother to her..she explained the problem in understanding way.she is very friendly to the patients.she suggest the shirodhara treatment to my mother and head shoulder massage to my mother..my mother taken the 7 days treatment in this ayur asthetic clinic..now my mother become cured..she got sleep atleast 6 hours per a night and head shoulder is also become cured..now she is alright..\n\nThank you bhavya mam..I never seen like a doctor you..you are wonderful soul in the world..\n\nOnce again thank you so much mam..",
+  },
+  {
+    name: "Nanda Kuri",
+    comment: "My mother had knee joint pain with sounds in joints while walking since 5 yrs so for this issue we consulted Dr Bhavya.. she did counselling soo.. calmly and listened all the complaints very patiently ,she has explained the treatment procedure and gave medications for a month and also explained about the diet and yoga therapy that should be followed for maintaining healthy life..\n\nSo finally my mom has got relief in her knee joint pain\n\nThank you Dr Bhavya..",
+  },
+  {
+    name: "Santhu Santhosh",
+    comment: "I have a dull skin tone and had a dry texture so I went for a advanced hydrafacial .. my skin feels so light moisturised and fresh and can see instant results , thank you mam and I recommend this treatment",
+  },
+  {
+    name: "shobha k",
+    comment: "I recently got my health check up done .. my tsh levels were high , had swelling in throat too much tiredness and went to a known doctor of mine Dr Bhavya .. she did a detailed consultation and explained pathya (diet), made lifestyle corrections and taught praanayama and gave medications for a month .. my tsh came from 8.5 to 5.6 and made a changes in medications and told me to continue medications and now its 3.5..\n\nAm happy now and ill be continuing the diet praanayama and lifestyle",
+  },
+  {
+    name: "Kruthi Patil",
+    comment: "I underwent 7 sessions of Shirodhara at Ayur Consultation and Examination, and the experience was truly transformative. It significantly helped alleviate my stress and migraine issues. The staff was incredibly professional, the ambiance was calming, and each session left me feeling deeply relaxed and refreshed. I highly recommend their services to anyone looking for natural and effective wellness treatments.\n\nThanks to Dr Bhavya",
+  },
+  {
+    name: "R Sai Tharun Kumar",
+    comment: "After a consultation I went for a detailed scalp analysis and I had been advised to take a 6 sessions of meso hair therapy so my hair fall stopped and started growing thick ..am happy about the results thanks doc and ayur aesthetics clinic 👍",
+  },
+  {
+    name: "Murali 94",
+    comment: "Amazing place for ayurvedic consultation and treatment ..I took abyanga (body massage) ,steam and shirodhara ..felt so rejuvenated fresh and light .. such a good feel ..thanks Dr Bhavya and Ayur aesthetics clinic",
+  },
+  {
+    name: "Karthik Kubendran",
+    comment: "Hello I was trying this place for the 1st time and after going there I felt like saying this. Thanks to Dr. Bhavya for giving me a Good suggestion even before treating me and that suggestion built me Confidence and to go ahead with the treatment. This place gave me the best treatment for my issue and I am very greatful to say that I got the best treatment.\n\nMost recommended place for Ayurvedic treatment. Thanks Dr. BHAVYA 😊",
+  },
+  {
+    name: "Pranami S",
+    comment: "I took a session of hydrafacial and It was amazing and i could see instant results and loved the experience will visit again definitely, the doctor in the clinic is wonderful..\n\nA hundred percent would recommend ayur aesthetics clinic 🤗🤗",
+  },
+  {
+    name: "Syed Nabeel",
+    comment: "I have taken 6 sessions of chemical peels honestly telling got excellent results in ayur aesthetics clinc.Dr has a very good work experience here.",
   },
 ] as const;
 
@@ -659,6 +728,88 @@ function Services() {
   );
 }
 
+function TestimonialCard({
+  name,
+  comment,
+}: (typeof testimonials)[number]) {
+  const [expanded, setExpanded] = useState(false);
+  const previewEnd = comment.lastIndexOf(" ", 225);
+  const preview = comment.slice(0, previewEnd > 0 ? previewEnd : 225);
+  const hasMore = comment.length > 225;
+
+  return (
+    <article className="testimonial-card">
+      <p className="testimonial-name">{name}</p>
+      <div className="testimonial-stars" role="img" aria-label="Rated 5 out of 5 stars">
+        {"★".repeat(5)}
+      </div>
+      <blockquote>
+        <p>{expanded || !hasMore ? comment : `${preview}…`}</p>
+      </blockquote>
+      {hasMore && (
+        <button
+          className="testimonial-expand"
+          type="button"
+          onClick={() => setExpanded((current) => !current)}
+          aria-expanded={expanded}
+        >
+          {expanded ? "Show less" : "Read full review"}
+        </button>
+      )}
+    </article>
+  );
+}
+
+function Testimonials() {
+  const [page, setPage] = useState(0);
+  const reviewsPerPage = 3;
+  const pageCount = Math.ceil(testimonials.length / reviewsPerPage);
+  const visibleTestimonials = testimonials.slice(
+    page * reviewsPerPage,
+    (page + 1) * reviewsPerPage,
+  );
+
+  return (
+    <section className="testimonials-section section-padding" id="testimonials">
+      <div className="testimonials-container">
+        <div className="testimonials-heading">
+          <SectionLabel>PATIENT EXPERIENCES</SectionLabel>
+          <h2>Care, in their own words.</h2>
+          <p>Stories of healing, wellness and transformation.</p>
+        </div>
+
+        <div className="testimonials-grid">
+          {visibleTestimonials.map((testimonial) => (
+            <TestimonialCard key={testimonial.name} {...testimonial} />
+          ))}
+        </div>
+
+        <nav className="testimonials-controls" aria-label="Patient review pages">
+          <button
+            className="testimonials-arrow"
+            type="button"
+            onClick={() => setPage((current) => Math.max(0, current - 1))}
+            disabled={page === 0}
+            aria-label="Show previous reviews"
+          >
+            <ArrowLeft size={18} />
+          </button>
+          <span aria-live="polite">{page + 1} / {pageCount}</span>
+          <button
+            className="testimonials-arrow"
+            type="button"
+            onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}
+            disabled={page === pageCount - 1}
+            aria-label="Show next reviews"
+          >
+            <ArrowRight size={18} />
+          </button>
+        </nav>
+      </div>
+    </section>
+  );
+}
+
 
 // --------------------------------------------------
 // EXPERIENCE
@@ -1007,6 +1158,7 @@ function App() {
         <Hero />
         <HomeFeatureStrip />
         <Services />
+        <Testimonials />
         <About />
         <EducationAndCredentials />
         <Experience />
