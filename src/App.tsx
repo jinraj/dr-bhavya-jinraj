@@ -30,11 +30,9 @@ import "./index.css";
 
 // --------------------------------------------------
 // CONFIGURATION
-// Replace these with the actual contact details later.
 // --------------------------------------------------
 
 const WHATSAPP_URL = "https://wa.me/918861323194?text=Hello%20Dr.%20Bhavya,%20I%20would%20like%20to%20schedule%20a%20consultation.";
-// Add the practice's Instagram profile URL here when it is available.
 const INSTAGRAM_URL = "https://www.instagram.com/bhavya__mg";
 
 const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.webp`;
@@ -308,10 +306,10 @@ function Navbar() {
 
   const links = [
     ["Home", "#home"],
+    ["Services", "#services"],
     ["About", "#about"],
     ["Education", "#qualifications"],
     ["Experience", "#experience"],
-    ["Services", "#services"],
     ["Contact", "#contact"],
   ];
 
@@ -389,9 +387,6 @@ function Navbar() {
 function Hero() {
   return (
     <section className="hero-home" id="home">
-
-      {/* LEFT CONTENT */}
-
       <div className="hero-home-content">
 
         <motion.div
@@ -440,8 +435,6 @@ function Hero() {
           <ArrowUpRight size={21} />
         </motion.a>
 
-        {/* THREE SERVICE HIGHLIGHTS */}
-
         <motion.div
           className="hero-service-highlights"
           initial={{ opacity: 0, y: 20 }}
@@ -467,8 +460,6 @@ function Hero() {
           </div>
         </motion.div>
       </div>
-
-      {/* RIGHT PORTRAIT */}
 
       <motion.div
         className="hero-home-visual"
@@ -638,7 +629,6 @@ function Services() {
     <section id="services" className="services-section">
       <div className="services-container">
 
-        {/* Organic image shape definitions */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="0"
@@ -665,7 +655,6 @@ function Services() {
           </defs>
         </svg>
 
-        {/* Section heading */}
         <div className="services-heading">
           <span className="section-label">
             CONSULTATION SERVICES
@@ -674,7 +663,6 @@ function Services() {
           <h2>Thoughtful care for mind and body</h2>
         </div>
 
-        {/* Service cards */}
         <div className="services-grid">
           {services.map((service, index) => {
             const shapeClass = `organic-shape-${index + 1}`;
@@ -685,15 +673,11 @@ function Services() {
                 key={service.number}
               >
 
-                {/* Organic image composition */}
                 <div className="service-image-wrap">
-
-                  {/* Decorative background shape */}
                   <div
                     className={`service-image-backdrop ${shapeClass}`}
                   />
 
-                  {/* Photograph clipped to organic shape */}
                   <div
                     className={`service-image-frame ${shapeClass}`}
                   >
@@ -704,14 +688,12 @@ function Services() {
                     />
                   </div>
 
-                  {/* Floating circular icon */}
                   <div className="service-floating-icon">
                     <ServiceIcon name={service.icon} />
                   </div>
 
                 </div>
 
-                {/* Service information */}
                 <div className="service-content">
 
                   <span className="service-number">
@@ -726,7 +708,6 @@ function Services() {
                     {service.description}
                   </p>
 
-                  {/* Areas of focus */}
                   <div className="service-focus">
                     <h5>AREAS OF FOCUS</h5>
 
@@ -737,7 +718,6 @@ function Services() {
                     </ul>
                   </div>
 
-                  {/* Consultation link */}
                   <a
                     href="#contact"
                     className="service-link"
@@ -879,8 +859,6 @@ function EducationAndCredentials() {
 
         <div className="education-layout">
 
-          {/* ACADEMIC QUALIFICATIONS */}
-
           <div className="academic-panel">
             <div className="education-panel-heading">
               <GraduationCap size={25} strokeWidth={1.4} />
@@ -920,8 +898,6 @@ function EducationAndCredentials() {
               </p>
             </div>
           </div>
-
-          {/* SPECIALIZED CREDENTIALS */}
 
           <div className="credentials-panel">
             <div className="education-panel-heading">

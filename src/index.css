@@ -183,20 +183,26 @@ img {
 }
 
 .nav-cta,
-.btn-primary {
+.btn-primary,
+.button {
   display: inline-flex;
   min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 9px;
+  border-radius: 34px 27px 32px 25px / 22px 24px 21px 25px;
+  transition: background 200ms ease, color 200ms ease, transform 200ms ease,
+    border-radius 240ms ease;
+}
+
+.nav-cta,
+.btn-primary {
   border: 1px solid var(--forest);
-  border-radius: 2px;
   background: var(--forest);
   color: var(--ivory);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.015em;
-  transition: background 200ms ease, color 200ms ease, transform 200ms ease;
 }
 
 .nav-cta {
@@ -209,9 +215,21 @@ img {
 }
 
 .nav-cta:hover,
-.btn-primary:hover {
+.btn-primary:hover,
+.button:hover {
+  border-radius: 27px 34px 24px 32px / 23px 21px 25px 22px;
   transform: translateY(-2px);
+}
+
+.nav-cta:hover,
+.btn-primary:hover {
   background: var(--forest-deep);
+}
+
+.nav-cta:active,
+.btn-primary:active,
+.button:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .menu-toggle {
@@ -494,15 +512,6 @@ img {
 
 .about-details {
   padding-top: 28px;
-}
-
-.about-detail-label {
-  display: block;
-  margin-bottom: 17px;
-  color: var(--olive);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
 }
 
 .about-details > p {
@@ -1090,16 +1099,11 @@ img {
 }
 
 .button {
-  display: inline-flex;
   min-height: 50px;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
   padding-inline: 19px;
   border: 1px solid transparent;
   font-size: 12px;
   font-weight: 600;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .button-light {
