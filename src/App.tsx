@@ -38,7 +38,7 @@ const WHATSAPP_URL = "https://wa.me/918861323194?text=Hello%20Dr.%20Bhavya,%20I%
 // Add the practice's Instagram profile URL here when it is available.
 const INSTAGRAM_URL = "https://www.instagram.com/bhavya__mg";
 
-const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.png`;
+const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.webp`;
 const serviceImages = {
   panchakarma: `${import.meta.env.BASE_URL}images/service-panchakarma-v2.webp`,
   yogaTherapy: `${import.meta.env.BASE_URL}images/service-yoga-therapy-v2.webp`,
@@ -351,7 +351,6 @@ function Navbar() {
             key={label}
             href={href}
             onClick={() => setMenuOpen(false)}
-            className={label === "Home" ? "nav-active" : ""}
           >
             {label}
           </a>
@@ -572,17 +571,18 @@ function About() {
           viewport={{ once: true }}
         >
 
-          <p> Dr. Bhavya Jinraj is an Ayurveda and Yoga practitioner
+          <p>
+            Dr. Bhavya Jinraj is an Ayurveda and Yoga practitioner
             dedicated to promoting holistic wellbeing through
             traditional Ayurvedic knowledge and personalized
-            wellness practices.</p>
+            wellness practices.
+          </p>
           <p>
             Her interest in Ayurveda grew from a curiosity about
             the connection between daily habits, the mind, and physical
             wellbeing. As she studied Ayurvedic medicine and Yoga, she
             was drawn to an approach that considers each person as a whole.
           </p>
-
           <p>
             Today, she brings that perspective into her consultations,
             taking time to understand each person’s concerns and offering
@@ -590,8 +590,11 @@ function About() {
             for every patient to feel heard, supported, and clear about
             their next steps.
           </p>
-          <p>Outside her practice, Bhavya enjoys working out, exploring healthy recipes, 
-            spending time with her family, and decorating her home in a simple, thoughtful style.</p>
+          <p>
+            Outside her practice, Bhavya enjoys working out, exploring
+            healthy recipes, spending time with her family, and decorating
+            her home in a simple, thoughtful style.
+          </p>
 
         </motion.div>
       </div>
@@ -775,10 +778,10 @@ function Testimonials() {
         <div className="testimonials-heading">
           <SectionLabel>PATIENT EXPERIENCES</SectionLabel>
           <h2>Care, in their own words.</h2>
-          <p>Stories of healing, wellness and transformation.</p>
+          {/* <p>Stories of healing, wellness and transformation.</p> */}
         </div>
 
-        <div className="testimonials-grid">
+        <div className={`testimonials-grid ${visibleTestimonials.length === 1 ? "is-single-review" : ""}`}>
           {visibleTestimonials.map((testimonial) => (
             <TestimonialCard key={testimonial.name} {...testimonial} />
           ))}
@@ -927,6 +930,7 @@ function EducationAndCredentials() {
           <SectionLabel>
             EDUCATION & PROFESSIONAL CREDENTIALS
           </SectionLabel>
+          <h2>A foundation for lifelong learning.</h2>
         </div>
 
 
@@ -1107,7 +1111,7 @@ function Footer() {
           <a href="#qualifications">Qualifications</a>
           <a href="#experience">Experience</a>
           <a href="#services">Services</a>
-          <a href="#qualifications">Certifications</a>
+          <a href="#testimonials">Patient experiences</a>
         </div>
 
         <div className="footer-navigation">

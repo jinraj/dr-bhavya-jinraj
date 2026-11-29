@@ -8,7 +8,7 @@
   --ivory: #f7f4ec;
   --sand: #ede6d8;
   --sage: #a8b39b;
-  --olive: #7d886c;
+  --olive: #58694b;
   --text: #303a33;
   --muted: #626a60;
   --heading-font: "Cormorant Garamond", Georgia, serif;
@@ -173,8 +173,7 @@ img {
   transition: transform 220ms ease;
 }
 
-.nav-home > a:not(.nav-cta):hover::after,
-.nav-home > a.nav-active::after {
+.nav-home > a:not(.nav-cta):hover::after {
   transform: scaleX(1);
 }
 
@@ -476,8 +475,36 @@ img {
   background: var(--ivory);
 }
 
+.about::before,
+.about::after {
+  position: absolute;
+  top: 11%;
+  right: -7rem;
+  width: clamp(220px, 29vw, 370px);
+  aspect-ratio: 1;
+  border-radius: 48% 52% 62% 38% / 42% 46% 54% 58%;
+  content: "";
+  pointer-events: none;
+}
+
+.about::before {
+  z-index: 0;
+  background: rgba(168, 179, 155, 0.13);
+  transform: rotate(14deg);
+}
+
+.about::after {
+  z-index: 0;
+  top: 15%;
+  right: -5rem;
+  width: clamp(195px, 25vw, 320px);
+  border: 1px solid rgba(88, 105, 75, 0.12);
+  transform: rotate(-11deg);
+}
+
 .about-grid {
   position: relative;
+  z-index: 1;
   display: grid;
   width: min(calc(100% - 100px), 1080px);
   grid-template-columns: 1fr 0.9fr;
@@ -1760,10 +1787,27 @@ img {
 
 /* Patient experiences */
 .testimonials-section {
-  background: var(--ivory);
+  position: relative;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.testimonials-section::before {
+  position: absolute;
+  top: -9rem;
+  left: -8rem;
+  width: clamp(230px, 28vw, 360px);
+  aspect-ratio: 1;
+  border-radius: 61% 39% 48% 52% / 44% 55% 45% 56%;
+  background: rgba(168, 179, 155, 0.14);
+  content: "";
+  pointer-events: none;
+  transform: rotate(-18deg);
 }
 
 .testimonials-container {
+  position: relative;
+  z-index: 1;
   width: min(calc(100% - 64px), var(--container));
   margin-inline: auto;
 }
@@ -1801,6 +1845,12 @@ img {
   gap: 42px 34px;
 }
 
+.testimonials-grid.is-single-review .testimonial-card {
+  grid-column: 2;
+  width: min(100%, 440px);
+  justify-self: center;
+}
+
 .testimonial-card {
   display: flex;
   min-width: 0;
@@ -1820,10 +1870,21 @@ img {
 .testimonial-card blockquote {
   margin: 14px 0 0;
   color: var(--text);
-  font-family: var(--heading-font);
-  font-size: 20px;
-  line-height: 1.5;
+  font-family: var(--body-font);
+  font-size: 15px;
+  line-height: 1.75;
   white-space: pre-line;
+}
+
+.testimonial-card blockquote::before {
+  display: block;
+  margin-bottom: 7px;
+  color: rgba(88, 105, 75, 0.48);
+  content: "“";
+  font-family: var(--heading-font);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 0.65;
 }
 
 .testimonial-card blockquote p {
@@ -1892,6 +1953,11 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 36px 26px;
   }
+
+  .testimonials-grid.is-single-review .testimonial-card {
+    grid-column: 1 / -1;
+    width: min(100%, 560px);
+  }
 }
 
 @media (max-width: 560px) {
@@ -1912,8 +1978,12 @@ img {
     gap: 29px;
   }
 
+  .testimonials-grid.is-single-review .testimonial-card {
+    grid-column: auto;
+  }
+
   .testimonial-card blockquote {
-    font-size: 19px;
+    font-size: 14px;
   }
 
   .testimonials-controls {
