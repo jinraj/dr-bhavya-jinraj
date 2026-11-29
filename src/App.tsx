@@ -32,11 +32,17 @@ import "./index.css";
 // Replace these with the actual contact details later.
 // --------------------------------------------------
 
-const WHATSAPP_URL = "https://wa.me/918864323194?text=Hello%20Dr.%20Bhavya,%20I%20would%20like%20to%20schedule%20a%20consultation.";
+const WHATSAPP_URL = "https://wa.me/918861323194?text=Hello%20Dr.%20Bhavya,%20I%20would%20like%20to%20schedule%20a%20consultation.";
 // Add the practice's Instagram profile URL here when it is available.
-const INSTAGRAM_URL = "";
+const INSTAGRAM_URL = "https://www.instagram.com/bhavya__mg";
 
 const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.png`;
+const serviceImages = {
+  panchakarma: `${import.meta.env.BASE_URL}images/service-panchakarma-v2.webp`,
+  yogaTherapy: `${import.meta.env.BASE_URL}images/service-yoga-therapy-v2.webp`,
+  skinHair: `${import.meta.env.BASE_URL}images/service-skin-hair-v2.webp`,
+  lifestyle: `${import.meta.env.BASE_URL}images/service-lifestyle.webp`,
+};
 
 // --------------------------------------------------
 // ANIMATION VARIANTS
@@ -114,7 +120,8 @@ const services = [
     tagline: "Traditional wisdom. Personalized care.",
     description:
       "Personalized Ayurvedic consultations rooted in traditional principles and individual health requirements.",
-    image:"https://plus.unsplash.com/premium_photo-1682098137061-37ad1237ce57?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: serviceImages.panchakarma,
+    imageAlt: "Patient receiving a traditional Shirodhara treatment with warm oil",
     icon: "sprout",
     points: [
       "Prakriti and Dosha assessment",
@@ -129,7 +136,8 @@ const services = [
     tagline: "Find your natural balance.",
     description:
       "Yoga therapy integrates therapeutic yoga practices, breathing techniques and relaxation methods to support physical and mental well-being.",
-    image: "https://plus.unsplash.com/premium_photo-1770660341577-37a298eeed1f?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: serviceImages.yogaTherapy,
+    imageAlt: "Young doctor guiding a small group through a gentle yoga stretch",
     icon: "flower-2",
     points: [
       "Therapeutic Focus - Neurological, cardiovascular, respiratory, gastrointestinal, musculoskeletal and metabolic health",
@@ -142,7 +150,8 @@ const services = [
     tagline: "Care that starts with understanding.",
     description:
       "Personalized consultations addressing skin and hair concerns through holistic wellness and aesthetic care approaches.",
-    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: serviceImages.skinHair,
+    imageAlt: "Skin-care practitioner applying a clay facial mask with a brush",
     icon: "leaf",
     points: [
       "Individual skin and hair analysis",
@@ -157,7 +166,8 @@ const services = [
     tagline: "Small changes. Lasting balance.",
     description:
       "Practical lifestyle guidance designed to encourage healthier everyday habits and long-term wellbeing.",
-    image: "https://images.unsplash.com/photo-1786413376624-6d6caf24c599?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: serviceImages.lifestyle,
+    imageAlt: "Woman jogging beside a lake in a leafy park",
     icon: "heart",
     points: [
       "Daily routines and healthy habits",
@@ -591,7 +601,7 @@ function Services() {
                   >
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={service.imageAlt}
                       loading="lazy"
                     />
                   </div>
