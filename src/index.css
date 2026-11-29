@@ -476,13 +476,6 @@ img {
   background: var(--ivory);
 }
 
-.about-decoration {
-  position: absolute;
-  top: 25px;
-  right: -34px;
-  color: rgba(125, 136, 108, 0.13);
-}
-
 .about-grid {
   position: relative;
   display: grid;
@@ -516,34 +509,21 @@ img {
   padding-top: 28px;
 }
 
+.about-detail-label {
+  display: block;
+  margin-bottom: 17px;
+  color: var(--olive);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+
 .about-details > p {
+  max-width: 510px;
   margin: 0 0 18px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.8;
-}
-
-.about-interests {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 20px;
-  margin-top: 27px;
-}
-
-.about-interests span {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  color: var(--forest);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.about-interests svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  color: var(--olive);
 }
 
 /* Services */
@@ -1756,10 +1736,6 @@ img {
 
   .hero-home h1 {
     font-size: 42px;
-  }
-
-  .about-interests {
-    grid-template-columns: 1fr;
   }
 
   .footer-top {

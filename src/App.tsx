@@ -21,7 +21,6 @@ import {
   Sprout,
   Sparkles,
   GraduationCap,
-  Sun,
   Award,
   BookOpen,
 } from "lucide-react";
@@ -465,10 +464,6 @@ function HomeFeatureStrip() {
 function About() {
   return (
     <section className="about section-padding" id="about">
-      <div className="about-decoration">
-        <Sun size={120} strokeWidth={0.6} />
-      </div>
-
       <div className="about-grid">
         <motion.div
           className="about-intro"
@@ -480,17 +475,13 @@ function About() {
           <SectionLabel>ABOUT THE DOCTOR</SectionLabel>
 
           <h2>
-            Rooted in tradition.
+            Rooted in Ayurveda.
             <br />
-            <em>Focused on you.</em>
+            <em>Guided by you.</em>
           </h2>
 
           <p className="about-lead">
-
-            Balance your Doshas. Nourish your body. Harmonise your mind.
-            The Ayurvedic path to holistic well-being
-            begins with understanding your unique nature.
-
+            Care begins with understanding your unique nature.
           </p>
         </motion.div>
 
@@ -501,34 +492,28 @@ function About() {
           whileInView="visible"
           viewport={{ once: true }}
         >
-          <p>
-            Dr. Bhavya Jinraj is an Ayurveda and Yoga practitioner
+
+          <p> Dr. Bhavya Jinraj is an Ayurveda and Yoga practitioner
             dedicated to promoting holistic wellbeing through
             traditional Ayurvedic knowledge and personalized
-            wellness practices.
+            wellness practices.</p>
+          <p>
+            Her interest in Ayurveda grew from a curiosity about
+            the connection between daily habits, the mind, and physical
+            wellbeing. As she studied Ayurvedic medicine and Yoga, she
+            was drawn to an approach that considers each person as a whole.
           </p>
 
           <p>
-            Her approach integrates traditional Ayurvedic
-            principles with individualized wellness recommendations,
-            focusing on overall health, balance and sustainable
-            lifestyle improvements.
+            Today, she brings that perspective into her consultations,
+            taking time to understand each person’s concerns and offering
+            thoughtful, practical guidance for everyday life. Her aim is
+            for every patient to feel heard, supported, and clear about
+            their next steps.
           </p>
+          <p>Outside her practice, Bhavya enjoys working out, exploring healthy recipes, 
+            spending time with her family, and decorating her home in a simple, thoughtful style.</p>
 
-          <div className="about-interests">
-            {[
-              "Ayurveda & Panchakarma",
-              "Yoga-based practices",
-              "Holistic wellness",
-              "Lifestyle management",
-              "Skin & hair care",
-              "Personalized guidance",
-            ].map((item) => (
-              <span key={item}>
-                <Leaf size={14} /> {item}
-              </span>
-            ))}
-          </div>
         </motion.div>
       </div>
     </section>
@@ -578,7 +563,7 @@ function Services() {
             CONSULTATION SERVICES
           </span>
 
-          <h2>Care that considers the whole you.</h2>
+          <h2>Thoughtful care for mind and body</h2>
         </div>
 
         {/* Service cards */}
@@ -734,20 +719,28 @@ function Experience() {
 function EducationAndCredentials() {
   const academic = [
     {
-      abbreviation: "BAMS",
-      title: "Bachelor of Ayurvedic Medicine and Surgery",
-      description: "Indian Institute of Ayurvedic Medicine and Research, Bengaluru · 2017",
-      number: "01",
-    },
-    {
       abbreviation: "MD",
       title: "Master's Degree in Yoga",
       description: "S-Vyasa University, Bengaluru · 2020",
+      number: "01",
+    },
+    {
+      abbreviation: "BAMS",
+      title: "Bachelor of Ayurvedic Medicine and Surgery",
+      description: "Indian Institute of Ayurvedic Medicine and Research, Bengaluru · 2017",
       number: "02",
     },
   ];
 
   const credentials = [
+    {
+      year: "2025",
+      label: "Advanced Therapeutic Certifications",
+      items: [
+        "PG Diploma in Cupping Therapy – Difa Ayurveda, Uttar Pradesh",
+        "PG Diploma in Ksharasutra – Difa Ayurveda, Uttar Pradesh",
+      ],
+    },
     {
       year: "2024",
       label: "Specialized Training & Certifications",
@@ -757,14 +750,6 @@ function EducationAndCredentials() {
         "PG Diploma in Trichology – Tulip International, Mumbai",
         "Master Certificate in Permanent Makeup – V-Wonder, Bengaluru",
         "Attended COSCON: 2nd International Congress Conference – Indian Society of Aesthetic Medicine, Delhi",
-      ],
-    },
-    {
-      year: "2025",
-      label: "Advanced Therapeutic Certifications",
-      items: [
-        "PG Diploma in Cupping Therapy – Difa Ayurveda, Uttar Pradesh",
-        "PG Diploma in Ksharasutra – Difa Ayurveda, Uttar Pradesh",
       ],
     },
   ];
@@ -1011,8 +996,8 @@ function App() {
       <main>
         <Hero />
         <HomeFeatureStrip />
-        <About />
         <Services />
+        <About />
         <EducationAndCredentials />
         <Experience />
         <Contact />
