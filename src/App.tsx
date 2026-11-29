@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   MotionConfig,
   motion,
@@ -498,12 +498,33 @@ function getReviewExcerpt(comment: string) {
 
 function PatientReviewStrip() {
   const [page, setPage] = useState(0);
-  const reviewsPerPage = 3;
+  const [expandedReview, setExpandedReview] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    window.matchMedia("(max-width: 560px)").matches,
+  );
+  const reviewsPerPage = isMobile ? 1 : 3;
   const pageCount = Math.ceil(testimonials.length / reviewsPerPage);
   const visibleTestimonials = testimonials.slice(
     page * reviewsPerPage,
     (page + 1) * reviewsPerPage,
   );
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 560px)");
+    const updateViewport = () => setIsMobile(mobileQuery.matches);
+    mobileQuery.addEventListener("change", updateViewport);
+    return () => mobileQuery.removeEventListener("change", updateViewport);
+  }, []);
+
+  useEffect(() => {
+    setPage(0);
+    setExpandedReview(null);
+  }, [isMobile]);
+
+  const changePage = (nextPage: number) => {
+    setPage(Math.max(0, Math.min(pageCount - 1, nextPage)));
+    setExpandedReview(null);
+  };
 
   return (
     <section className="patient-review-strip" id="testimonials" aria-label="Patient reviews">
@@ -511,7 +532,7 @@ function PatientReviewStrip() {
         <button
           className="patient-review-arrow"
           type="button"
-          onClick={() => setPage((current) => Math.max(0, current - 1))}
+          onClick={() => changePage(page - 1)}
           disabled={page === 0}
           aria-label="Show previous patient reviews"
         >
@@ -519,25 +540,44 @@ function PatientReviewStrip() {
         </button>
 
         <div className={`patient-review-grid ${visibleTestimonials.length === 1 ? "is-single-review" : ""}`}>
-          {visibleTestimonials.map((testimonial) => (
-            <article className="patient-review" key={testimonial.name}>
-              <blockquote>{getReviewExcerpt(testimonial.comment)}</blockquote>
-              <div className="patient-review-attribution">
-                <div className="patient-review-credit">
-                  <span className="patient-review-name">{testimonial.name}</span>
-                  <span className="patient-review-stars" role="img" aria-label="Rated 5 out of 5 stars">
-                    {"★".repeat(5)}
-                  </span>
+          {visibleTestimonials.map((testimonial, index) => {
+            const isExpanded = expandedReview === testimonial.name;
+            const hasMore = testimonial.comment.replace(/\s+/g, " ").trim().length > 150;
+            const reviewId = `patient-review-${page * reviewsPerPage + index}`;
+
+            return (
+              <article className="patient-review" key={testimonial.name}>
+                <blockquote id={reviewId}>
+                  {isExpanded ? testimonial.comment : getReviewExcerpt(testimonial.comment)}
+                  {hasMore && (
+                    <button
+                      className="patient-review-more"
+                      type="button"
+                      aria-expanded={isExpanded}
+                      aria-controls={reviewId}
+                      onClick={() => setExpandedReview(isExpanded ? null : testimonial.name)}
+                    >
+                      {isExpanded ? "less" : "more"}
+                    </button>
+                  )}
+                </blockquote>
+                <div className="patient-review-attribution">
+                  <div className="patient-review-credit">
+                    <span className="patient-review-name">{testimonial.name}</span>
+                    <span className="patient-review-stars" role="img" aria-label="Rated 5 out of 5 stars">
+                      {"★".repeat(5)}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         <button
           className="patient-review-arrow"
           type="button"
-          onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}
+          onClick={() => changePage(page + 1)}
           disabled={page === pageCount - 1}
           aria-label="Show next patient reviews"
         >
