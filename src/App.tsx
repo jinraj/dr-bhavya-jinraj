@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import {
+  MotionConfig,
   motion,
   useScroll,
   useSpring,
@@ -33,7 +34,8 @@ import "./index.css";
 // --------------------------------------------------
 
 const WHATSAPP_URL = "https://wa.me/918864323194?text=Hello%20Dr.%20Bhavya,%20I%20would%20like%20to%20schedule%20a%20consultation.";
-const INSTAGRAM_URL = "https://instagram.com/yourusername";
+// Add the practice's Instagram profile URL here when it is available.
+const INSTAGRAM_URL = "";
 
 const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.png`;
 
@@ -42,11 +44,11 @@ const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.png`;
 // --------------------------------------------------
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
+  hidden: { opacity: 0, y: 22 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: "easeOut" as const },
+    transition: { duration: 0.65, ease: "easeOut" as const },
   },
 };
 
@@ -909,15 +911,17 @@ function Contact() {
             <ArrowUpRight size={17} />
           </a>
 
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="button button-outline-light"
-          >
-            <Camera size={18} />
-            Connect on Instagram
-          </a>
+          {INSTAGRAM_URL && (
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="button button-outline-light"
+            >
+              <Camera size={18} />
+              Connect on Instagram
+            </a>
+          )}
         </div>
 
         <span className="contact-note">
@@ -957,7 +961,7 @@ function Footer() {
           <a href="#qualifications">Qualifications</a>
           <a href="#experience">Experience</a>
           <a href="#services">Services</a>
-          <a href="#certifications">Certifications</a>
+          <a href="#qualifications">Certifications</a>
         </div>
 
         <div className="footer-navigation">
@@ -965,9 +969,11 @@ function Footer() {
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
             WhatsApp
           </a>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-            Instagram
-          </a>
+          {INSTAGRAM_URL && (
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+          )}
         </div>
       </div>
 
@@ -994,7 +1000,7 @@ function App() {
   });
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <motion.div
         className="scroll-progress"
         style={{ scaleX: progress }}
@@ -1005,8 +1011,8 @@ function App() {
       <main>
         <Hero />
         <HomeFeatureStrip />
-        <Services />
         <About />
+        <Services />
         <EducationAndCredentials />
         <Experience />
         <Contact />
@@ -1014,7 +1020,7 @@ function App() {
 
       <Footer />
 
-    </>
+    </MotionConfig>
   );
 }
 
