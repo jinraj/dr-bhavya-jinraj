@@ -1724,12 +1724,12 @@ img {
 
 .patient-review-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .patient-review-grid.is-single-review .patient-review {
-  grid-column: 2 / span 2;
-  max-width: 420px;
+  grid-column: 1 / -1;
+  width: min(100%, 520px);
   justify-self: center;
 }
 
@@ -1843,6 +1843,7 @@ img {
   }
 
   .patient-review:nth-child(3) {
+    grid-column: 1 / -1;
     margin-top: 10px;
     padding-top: 17px;
     border-top: 1px solid rgba(33, 70, 56, 0.14);

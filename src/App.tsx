@@ -507,7 +507,7 @@ function getReviewExcerpt(comment: string) {
 
 function PatientReviewStrip() {
   const [page, setPage] = useState(0);
-  const reviewsPerPage = 4;
+  const reviewsPerPage = 3;
   const pageCount = Math.ceil(testimonials.length / reviewsPerPage);
   const visibleTestimonials = testimonials.slice(
     page * reviewsPerPage,
