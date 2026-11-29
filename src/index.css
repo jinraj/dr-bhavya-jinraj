@@ -1710,7 +1710,7 @@ img {
   position: relative;
   z-index: 4;
   padding: 30px 4.5%;
-  background: var(--sand);
+  background: linear-gradient(180deg, var(--ivory) 0%, #f4f0e7 44%, #f1ede3 100%);
 }
 
 .patient-review-inner {
