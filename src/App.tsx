@@ -528,7 +528,7 @@ function PatientReviewStrip() {
         </button>
 
         <div className={`patient-review-grid ${visibleTestimonials.length === 1 ? "is-single-review" : ""}`}>
-          {visibleTestimonials.map((testimonial, index) => (
+          {visibleTestimonials.map((testimonial) => (
             <article className="patient-review" key={testimonial.name}>
               <blockquote>{getReviewExcerpt(testimonial.comment)}</blockquote>
               <div className="patient-review-attribution">

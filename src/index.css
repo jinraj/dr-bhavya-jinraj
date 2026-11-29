@@ -728,6 +728,7 @@ img {
 
 .academic-panel,
 .credentials-panel {
+  border-radius: 25px;
   min-width: 0;
   padding: clamp(24px, 3vw, 38px);
   background: rgba(247, 244, 236, 0.7);
