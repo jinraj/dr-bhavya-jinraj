@@ -34,7 +34,7 @@ import "./index.css";
 const WHATSAPP_URL = "https://wa.me/91XXXXXXXXXX";
 const INSTAGRAM_URL = "https://instagram.com/yourusername";
 
-const doctorImage = "/images/doctor-bhavya.png";
+const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.png`;
 
 // --------------------------------------------------
 // ANIMATION VARIANTS
