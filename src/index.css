@@ -113,12 +113,6 @@ img {
   gap: 13px;
 }
 
-.brand-lotus {
-  width: 44px;
-  height: 44px;
-  color: var(--forest);
-}
-
 .brand-logo {
   width: 54px;
   height: 54px;
@@ -442,18 +436,13 @@ img {
   border-radius: 48% 52% 58% 42% / 45% 46% 54% 55%;
   overflow: hidden;
   background: var(--sage);
-  color: var(--forest);
   pointer-events: none;
 }
 
-.hero-home-decoration img {
-  width: 350px;
-  height: 350px;
-  max-width: none;
-  object-fit: cover;
-  opacity: 0.72;
-  mix-blend-mode: multiply;
-  transform: rotate(-8deg);
+.hero-home-decoration svg {
+  display: block;
+  width: min(72%, 145px);
+  height: auto;
 }
 
 /* About */
@@ -488,17 +477,6 @@ img {
   width: clamp(195px, 25vw, 320px);
   border: 1px solid rgba(88, 105, 75, 0.12);
   transform: rotate(-11deg);
-}
-
-.about-logo-decoration {
-  position: absolute;
-  z-index: 0;
-  top: 8%;
-  right: 2%;
-  width: clamp(120px, 19vw, 240px);
-  height: clamp(180px, 27vw, 330px);
-  opacity: 0.07;
-  pointer-events: none;
 }
 
 .about-grid {
@@ -1074,11 +1052,10 @@ img {
 
 .contact-decoration {
   position: absolute;
-  top: 50%;
+  top: 85%;
   right: -42px;
   width: clamp(220px, 30vw, 340px);
   height: clamp(286px, 39vw, 442px);
-  color: rgba(125, 136, 108, 0.15);
   transform: translateY(-50%);
 }
 
@@ -1252,7 +1229,6 @@ img {
     font-size: 25px;
   }
 
-  .brand-lotus,
   .brand-logo {
     width: 38px;
     height: 38px;
@@ -1317,7 +1293,6 @@ img {
     gap: 9px;
   }
 
-  .brand-lotus,
   .brand-logo {
     width: 33px;
     height: 33px;
@@ -1417,11 +1392,6 @@ img {
     left: 20px;
     bottom: -55px;
     width: 155px;
-  }
-
-  .hero-home-decoration img {
-    width: 300px;
-    height: 300px;
   }
 
   .about-grid {
@@ -1557,11 +1527,6 @@ img {
     left: 12px;
     bottom: -40px;
     width: 120px;
-  }
-
-  .hero-home-decoration img {
-    width: 260px;
-    height: 260px;
   }
 
   .section-heading {

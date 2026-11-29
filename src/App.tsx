@@ -36,7 +36,8 @@ const WHATSAPP_URL = "https://wa.me/918861323194?text=Hello%20Dr.%20Bhavya,%20I%
 const INSTAGRAM_URL = "https://www.instagram.com/bhavya__mg";
 
 const doctorImage = `${import.meta.env.BASE_URL}images/doctor-bhavya.webp`;
-const logoImage = `${import.meta.env.BASE_URL}images/logo_transparent.png`;
+const logoImage = `${import.meta.env.BASE_URL}logo.svg`;
+const decorationImage = `${import.meta.env.BASE_URL}decoration.svg`;
 const serviceImages = {
   panchakarma: `${import.meta.env.BASE_URL}images/service-panchakarma-v2.webp`,
   yogaTherapy: `${import.meta.env.BASE_URL}images/service-yoga-therapy-v2.webp`,
@@ -1001,7 +1002,7 @@ function Contact() {
   return (
     <section className="contact section-padding" id="contact">
       <div className="contact-decoration">
-        <Flower2 size={180} strokeWidth={0.5} />
+        <img src={decorationImage} alt="" aria-hidden="true" />
       </div>
 
       <div className="contact-content">
